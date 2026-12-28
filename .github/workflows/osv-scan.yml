@@ -24,8 +24,6 @@ permissions:
 
 jobs:
   scan:
-    # SHA pin → JacobPEvans/.github main as of 2026-05-20.
-    # Bump intentionally when the upstream workflow changes.
-    uses: dryvist/.github/.github/workflows/_osv-scan.yml@main
+    uses: JacobPEvans/.github/.github/workflows/_osv-scan.yml@v1
     with:
       runner_label: ubuntu-latest
