@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.0](https://github.com/jpe-opentofu/tofu-aws-static-website/compare/v2.6.0...v2.7.0) (2026-12-28)
+
+
+### Features
+
+* **agents:** declare web skill group ([#43](https://github.com/jpe-opentofu/tofu-aws-static-website/issues/43)) ([a920fe3](https://github.com/jpe-opentofu/tofu-aws-static-website/commit/a920fe35f1fbf169cd1978abbc9258ae7818d0fd))
+
+
+### Bug Fixes
+
+* run the tests on hosted runners and call the shared workflows at their current address ([#44](https://github.com/jpe-opentofu/tofu-aws-static-website/issues/44)) ([7f4cf0c](https://github.com/jpe-opentofu/tofu-aws-static-website/commit/7f4cf0c85c1e3399b8532166cf18ff4cb212a0a2))
+
 ## [2.6.0](https://github.com/JacobPEvans/terraform-aws-static-website/compare/v2.5.0...v2.6.0) (2026-05-20)
 
 
