@@ -230,7 +230,7 @@ curl http://localhost:4566/_localstack/health
 
 The module requires these services:
 
-- S3
+- S3 and S3 Control
 - CloudFront (served by `moto` on port 5000)
 - Route53
 - ACM (Certificate Manager)
