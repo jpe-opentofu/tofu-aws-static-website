@@ -14,12 +14,20 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+const (
+	localStackEndpoint = "http://localhost:4566"
+	// Terraform addresses buckets as subdomains; LocalStack serves them under this name, which resolves to 127.0.0.1.
+	localStackS3Endpoint = "http://s3.localhost.localstack.cloud:4566"
+	// The free LocalStack edition has no CloudFront, so moto serves it.
+	motoEndpoint = "http://localhost:5000"
+)
+
 // Helper function to create AWS session for LocalStack
 func createLocalStackSession(t *testing.T) *session.Session {
 	sess, err := session.NewSession(&aws.Config{
 		Region:           aws.String("us-east-1"),
 		Credentials:      credentials.NewStaticCredentials("test", "test", ""),
-		Endpoint:         aws.String("http://localhost:4566"),
+		Endpoint:         aws.String(localStackEndpoint),
 		S3ForcePathStyle: aws.Bool(true),
 	})
 	require.NoError(t, err)
@@ -36,12 +44,13 @@ func localStackTerraformOptions(t *testing.T, dir string, vars map[string]interf
 		TerraformDir: dir,
 		Vars:         vars,
 		EnvVars: map[string]string{
-			"AWS_ENDPOINT_URL": "http://localhost:4566",
+			"AWS_ENDPOINT_URL":            localStackEndpoint,
+			"AWS_ENDPOINT_URL_S3":         localStackS3Endpoint,
+			"AWS_ENDPOINT_URL_CLOUDFRONT": motoEndpoint,
 		},
 		NoColor: true,
 	})
 }
-
 
 // TestTerraformAwsStaticWebsiteBasicPlan validates the basic configuration produces a valid plan
 func TestTerraformAwsStaticWebsiteBasicPlan(t *testing.T) {
@@ -273,7 +282,7 @@ func testS3BucketsConfiguration(t *testing.T, sess *session.Session, rootBucket,
 
 // testCloudFrontDistribution verifies CloudFront distribution configuration
 func testCloudFrontDistribution(t *testing.T, sess *session.Session, distributionId string) {
-	cfClient := cloudfront.New(sess)
+	cfClient := cloudfront.New(sess, &aws.Config{Endpoint: aws.String(motoEndpoint)})
 
 	t.Run("CloudFrontDistributionExists", func(t *testing.T) {
 		distOutput, err := cfClient.GetDistribution(&cloudfront.GetDistributionInput{
