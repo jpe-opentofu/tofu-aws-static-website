@@ -48,6 +48,7 @@ brew install go  # macOS
 Unit tests validate the module structure and configuration without deploying any infrastructure.
 
 **What they test:**
+
 - Terraform syntax and structure
 - Presence of required AWS resource types
 - Module validation
@@ -60,6 +61,7 @@ Unit tests validate the module structure and configuration without deploying any
 Integration tests deploy actual infrastructure to LocalStack and verify resource creation and configuration.
 
 **What they test:**
+
 - S3 bucket creation and configuration
 - S3 versioning, encryption, logging
 - CloudFront distribution setup
@@ -226,9 +228,10 @@ curl http://localhost:4566/_localstack/health
 
 ### LocalStack Services
 
-The module requires these LocalStack services:
+The module requires these services:
+
 - S3
-- CloudFront
+- CloudFront (served by `moto` on port 5000)
 - Route53
 - ACM (Certificate Manager)
 - STS
@@ -250,6 +253,7 @@ docker-compose down
 ### GitHub Actions
 
 The CI pipeline runs automatically on:
+
 - Pull requests
 - Pushes to main/master branches
 
@@ -286,6 +290,7 @@ make test-unit
 #### Issue: Go tests fail with "cannot find package"
 
 **Solution:**
+
 ```bash
 cd tests
 go mod download
@@ -295,6 +300,7 @@ go mod tidy
 #### Issue: LocalStack not starting
 
 **Solution:**
+
 ```bash
 # Check Docker is running
 docker ps
@@ -311,11 +317,13 @@ docker-compose up -d
 
 **Solution:**
 LocalStack tests can be slow. Increase timeout:
+
 ```bash
 go test -v -timeout 60m
 ```
 
 Or run unit tests only:
+
 ```bash
 make test-unit
 ```
@@ -323,6 +331,7 @@ make test-unit
 #### Issue: Terraform init fails in tests
 
 **Solution:**
+
 ```bash
 # Clean terraform cache
 rm -rf .terraform .terraform.lock.hcl
@@ -336,6 +345,7 @@ make test-unit
 #### Issue: Tests pass locally but fail in CI
 
 **Solution:**
+
 - Check GitHub Actions logs for specific errors
 - LocalStack tests are marked as `continue-on-error` in CI
 - Unit tests should always pass in CI
@@ -404,7 +414,7 @@ func TestMyNewFeature(t *testing.T) {
 ### Test Execution Times
 
 | Test Type | Duration | Infrastructure Required |
-|-----------|----------|-------------------------|
+| ----------- | ---------- | ------------------------- |
 | Unit Tests | 2-5 min | None |
 | Integration Tests | 10-30 min | LocalStack |
 | Full Test Suite | 15-40 min | LocalStack |
@@ -427,6 +437,7 @@ func TestMyNewFeature(t *testing.T) {
 ## Support
 
 For issues related to testing:
+
 1. Check this guide for solutions
 2. Review GitHub Actions logs
 3. Open an issue with:
