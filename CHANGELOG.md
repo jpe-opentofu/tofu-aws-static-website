@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.8.0](https://github.com/jpe-opentofu/tofu-aws-static-website/compare/v2.7.0...v2.8.0) (2026-12-29)
+
+
+### Bug Fixes
+
+* **tests:** give the full integration job working S3 and CloudFront endpoints ([#47](https://github.com/jpe-opentofu/tofu-aws-static-website/issues/47)) ([61b10d1](https://github.com/jpe-opentofu/tofu-aws-static-website/commit/61b10d1864bfb0a32452759ef7651bae98bdaa90))
+
 ## [2.7.0](https://github.com/jpe-opentofu/tofu-aws-static-website/compare/v2.6.0...v2.7.0) (2026-12-28)
 
 
