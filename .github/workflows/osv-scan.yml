@@ -15,7 +15,7 @@ on:
     - cron: '17 11 * * 1'  # Weekly Monday 11:17 UTC (off-peak minute)
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: osv-scan-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
