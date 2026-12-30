@@ -1,0 +1,62 @@
+# Central Merge Gate plus the repository's reusable CI checks.
+name: CI Gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  terraform-validate:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/terraform-validate.yml
+
+  tflint:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/tflint.yml
+
+  trivy:
+    permissions:
+      contents: read
+      security-events: write
+    uses: ./.github/workflows/trivy.yml
+
+  unit-tests:
+    permissions:
+      contents: read
+      actions: write
+    uses: ./.github/workflows/unit-tests.yml
+
+  integration-tests:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/integration-tests.yml
+
+  osv-scan:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/osv-scan.yml
+
+  gate:
+    needs:
+      - terraform-validate
+      - tflint
+      - trivy
+      - unit-tests
+      - integration-tests
+      - osv-scan
+    if: ${{ always() }}
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
+    with:
+      caller_jobs: ${{ toJSON(needs) }}
